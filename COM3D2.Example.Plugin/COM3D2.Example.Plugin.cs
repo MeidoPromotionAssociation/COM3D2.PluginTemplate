@@ -42,10 +42,19 @@ using UnityEngine;
 
 namespace COM3D2.Example.Plugin;
 
-[BepInPlugin("Github.yourName.COM3D2.Example.Plugin",
-    "COM3D2.Example.Plugin", "0.0.1")]
+[BepInPlugin(PluginGuid, PluginName, PluginVersion)]
 public class ExamplePluginMain : BaseUnityPlugin
 {
+    public const string PluginGuid = "Github.yourName.COM3D2.Example.Plugin";
+    public const string PluginName = "COM3D2.Example.Plugin";
+
+    // Single source of truth for the plugin version:
+    // BepInPlugin metadata reads it, csproj derives the assembly version from it,
+    // and the release workflow validates the git tag against it. Only change it here when releasing.
+    // 版本号的唯一来源：BepInPlugin 元数据取自此处，csproj 用同一正则从这里推导程序集版本，
+    // 自动发布流程也会将它与 git tag 比对，发版时只需修改这一处。
+    public const string PluginVersion = "0.0.1";
+
     // use a universal logger
     // 使用通用日志
     public static ManualLogSource MyLogger;

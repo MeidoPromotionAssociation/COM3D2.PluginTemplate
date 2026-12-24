@@ -103,6 +103,20 @@
       https://nuget.samboy.dev/v3/index.json
     </RestoreAdditionalProjectSources>
     <RootNamespace>COM3D2.Example.Plugin</RootNamespace>
+
+    <!-- Single source of the version is the PluginVersion constant in the plugin class;
+         the SDK derives AssemblyVersion / FileVersion / MyPluginInfo.PLUGIN_VERSION from <Version>.
+         版本号唯一来源是插件主类里的 PluginVersion 常量，csproj 和源码里都不再重复写。
+         AssemblyVersion / FileVersion / MyPluginInfo.PLUGIN_VERSION 由 SDK 从下面的 <Version> 推导。 -->
+    <PluginVersionFromSource>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/COM3D2.Example.Plugin.cs')), 'PluginVersion\s*=\s*&quot;([0-9][0-9.]*)&quot;').Groups[1].Value)</PluginVersionFromSource>
+    <Version Condition="'$(PluginVersionFromSource)' != ''">$(PluginVersionFromSource)</Version>
   </PropertyGroup>
+
+  <!-- Fail loudly when the constant cannot be read instead of silently building 1.0.0.0
+       常量读不出来时给出可读报错，而不是悄悄编出 1.0.0.0 -->
+  <Target Name="CheckPluginVersion" BeforeTargets="BeforeBuild"
+          Condition="'$(PluginVersionFromSource)' == ''">
+    <Error Text="Failed to read PluginVersion from COM3D2.Example.Plugin.cs. Check that it looks like: public const string PluginVersion = &quot;0.0.1&quot;;" />
+  </Target>
 
 </Project>

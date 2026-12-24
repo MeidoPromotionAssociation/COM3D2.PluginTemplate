@@ -1,3 +1,5 @@
 /.idea
 /COM3D2.Example.Plugin/obj
 /COM3D2.Example.Plugin/bin
+/dist
+*.pyc
