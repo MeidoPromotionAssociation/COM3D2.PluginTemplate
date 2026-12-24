@@ -41,7 +41,7 @@ jobs:
 
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.inputs.tag || github.ref }}
           fetch-depth: 0
@@ -52,7 +52,7 @@ jobs:
       # 单独检出触发 workflow 所在 ref 的发布脚本，便于手动补发不含 .github/scripts 的旧 tag
       # Checkout release scripts from the workflow's own ref so manually re-releasing older tags works
       - name: Checkout Release Scripts
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           path: _ci_tools
           sparse-checkout: |
@@ -104,9 +104,9 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: Setup .NET SDK
-        uses: actions/setup-dotnet@v5
+        uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '10.x'
+          dotnet-version: '11.x'
 
       # 两个目标框架都要编：COM3D2 是 Unity 5.6 / net35，COM3D2.5 是 Unity 2022 / net48
       # Both target frameworks are built: COM3D2 is Unity 5.6 / net35, COM3D2.5 is Unity 2022 / net48
@@ -157,7 +157,7 @@ jobs:
       # The commit list comes from the full history and tags fetched by fetch-depth: 0,
       # which does not depend on the checked out ref
       - name: Checkout Code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           persist-credentials: false
